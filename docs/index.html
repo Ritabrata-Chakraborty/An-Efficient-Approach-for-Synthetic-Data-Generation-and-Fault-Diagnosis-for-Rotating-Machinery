@@ -73,7 +73,7 @@
   --serif: "Source Serif 4", Georgia, serif;
   --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   --mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
-  /* Compatibility aliases for interactive demos & decrypted vault sections */
+  /* Compatibility aliases for interactive demos & decrypted vault content */
   --fg: var(--ink);
   --rule: var(--line);
   --card: var(--bg);
@@ -90,13 +90,13 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #171e1a;
-  --surface: #232e27;
-  --soft: #1d2620;
+  --surface: #2b382f;
+  --soft: #222c26;
   --ink: #e9eee8;
   --muted: #b0bcb2;
   --accent: #b2cdb7;
-  --line: #3d4d42;
-  --tint: #2d3b31;
+  --line: #46554a;
+  --tint: #303e33;
   --c-ours: #b2cdb7;
   --c-cut: #e5b85c;
   --c-lm: #67c2a3;
@@ -105,12 +105,12 @@
   --c-loco: #d49ec2;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 86px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 0.96875rem/1.72 var(--sans);
+  font: 0.96875rem/1.7 var(--sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -126,8 +126,13 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 h1, h2, h3, h4 { font-weight: 500; }
 sub, sup { line-height: 0; }
 
-.wrap { max-width: 960px; margin-inline: auto; padding-inline: 28px; }
-.wrap-wide { max-width: 1120px; margin-inline: auto; padding-inline: 28px; }
+/* Unified Swiss column — header, hero, sections, and footer align on exact edges */
+.wrap {
+  width: 100%;
+  max-width: 1000px;
+  margin-inline: auto;
+  padding-inline: 32px;
+}
 
 /* Sticky Portfolio-style header */
 .site-header {
@@ -139,15 +144,16 @@ sub, sup { line-height: 0; }
   border-bottom: 1px solid var(--line);
 }
 .header-inner {
-  max-width: 1180px;
+  width: 100%;
+  max-width: 1000px;
   margin-inline: auto;
-  padding: 14px 28px;
+  padding: 14px 32px;
   display: flex;
   align-items: center;
   gap: 20px;
 }
 .wordmark {
-  font: 500 1.05rem/1.2 var(--serif);
+  font: 500 1.05rem/1.18 var(--serif);
   color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
@@ -155,7 +161,7 @@ sub, sup { line-height: 0; }
 .wordmark:hover { color: var(--accent); opacity: 1; }
 .wordmark span {
   display: block;
-  font: 500 0.65rem/1.4 var(--sans);
+  font: 500 0.64rem/1.35 var(--sans);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -166,7 +172,6 @@ sub, sup { line-height: 0; }
   display: flex;
   align-items: center;
   gap: 18px;
-  flex-wrap: wrap;
 }
 .header-nav a {
   font-size: 0.8125rem;
@@ -191,12 +196,12 @@ sub, sup { line-height: 0; }
 /* Hero band */
 .hero-band {
   background: var(--bg);
-  padding-block: 52px 44px;
+  padding-block: 48px 40px;
   border-bottom: 1px solid var(--line);
 }
 .eyebrow {
   display: inline-block;
-  font: 600 0.72rem/1.4 var(--sans);
+  font: 600 0.72rem/1.35 var(--sans);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
@@ -205,44 +210,42 @@ sub, sup { line-height: 0; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 14px;
-  margin-bottom: 14px;
+  gap: 8px 12px;
+  margin-bottom: 12px;
 }
 .pill-badge {
   display: inline-block;
-  padding: 4px 10px;
+  padding: 3px 10px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface);
-  font: 500 0.6875rem/1.2 var(--sans);
+  font: 500 0.675rem/1.25 var(--sans);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
 }
 .hero-band h1 {
-  font: 500 clamp(1.95rem, 3.8vw, 2.75rem)/1.12 var(--serif);
-  letter-spacing: -0.03em;
+  font: 500 clamp(1.9rem, 3.6vw, 2.6rem)/1.12 var(--serif);
+  letter-spacing: -0.028em;
   color: var(--ink);
-  max-width: 26ch;
   text-wrap: balance;
 }
 .hero-subtitle {
-  font: 400 clamp(1rem, 1.8vw, 1.2rem)/1.45 var(--serif);
+  font: 400 clamp(1rem, 1.7vw, 1.15rem)/1.45 var(--serif);
   color: var(--muted);
-  margin-top: 10px;
-  max-width: 58ch;
+  margin-top: 9px;
   text-wrap: pretty;
 }
 .hero-meta {
   margin-top: 18px;
-  padding-top: 16px;
+  padding-top: 15px;
   border-top: 1px solid var(--line);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 .authors {
-  font: 500 0.95rem/1.5 var(--sans);
+  font: 500 0.94rem/1.5 var(--sans);
   color: var(--ink);
 }
 .authors a {
@@ -253,22 +256,22 @@ sub, sup { line-height: 0; }
 }
 .authors a:hover { color: var(--accent); text-decoration-color: var(--accent); opacity: 1; }
 .affil, .citeline {
-  font: 400 0.8125rem/1.55 var(--sans);
+  font: 400 0.8125rem/1.5 var(--sans);
   color: var(--muted);
 }
 .citeline a { color: var(--muted); }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 22px;
+  gap: 8px;
+  margin-top: 20px;
 }
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 9px 16px;
-  min-height: 38px;
+  padding: 9px 15px;
+  min-height: 36px;
   border-radius: 4px;
   border: 1px solid var(--line);
   background: var(--soft);
@@ -286,9 +289,9 @@ sub, sup { line-height: 0; }
 .btn.solid:hover { opacity: 0.9; background: var(--accent); }
 .btn svg { flex-shrink: 0; }
 
-/* Alternating full-width sections (Portfolio signature) */
+/* Alternating full-width Portfolio sections */
 .page-section {
-  padding-block: 44px;
+  padding-block: 42px;
   background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
@@ -296,24 +299,24 @@ sub, sup { line-height: 0; }
   background: var(--surface);
 }
 .page-section:not(.locked) > *:not(.wrap) {
-  max-width: 960px;
+  max-width: 1000px;
   margin-inline: auto;
-  padding-inline: 28px;
+  padding-inline: 32px;
 }
 .page-section:not(.locked) > h2:first-child {
-  font: 500 1.55rem/1.2 var(--serif);
+  font: 500 1.5rem/1.2 var(--serif);
   letter-spacing: -0.025em;
   color: var(--ink);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 .section-heading {
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 .section-heading h2 {
-  font: 500 1.55rem/1.2 var(--serif);
+  font: 500 1.5rem/1.2 var(--serif);
   letter-spacing: -0.025em;
   color: var(--ink);
-  margin-top: 4px;
+  margin-top: 3px;
 }
 .head-row {
   display: flex;
@@ -323,31 +326,36 @@ sub, sup { line-height: 0; }
   margin-bottom: 16px;
 }
 .head-row h2 {
-  font: 500 1.55rem/1.2 var(--serif);
+  font: 500 1.5rem/1.2 var(--serif);
   letter-spacing: -0.025em;
   color: var(--ink);
-  margin-top: 4px;
+  margin-top: 3px;
 }
 h3 {
-  font: 500 1.15rem/1.35 var(--serif);
+  font: 500 1.125rem/1.35 var(--serif);
   letter-spacing: -0.015em;
   color: var(--ink);
-  margin: 26px 0 10px;
+  margin: 24px 0 10px;
 }
-.page-section p + p { margin-top: 0.9em; }
-.prose { max-width: 72ch; color: var(--ink); }
-.prose p { color: var(--ink); text-wrap: pretty; }
-.lead { font-size: 1.02rem; line-height: 1.72; color: var(--ink); }
+.page-section p + p { margin-top: 0.85em; }
+.prose { color: var(--ink); text-wrap: pretty; }
+.lead { font-size: 1.01rem; line-height: 1.7; color: var(--ink); text-wrap: pretty; }
+.section-sub {
+  font: 400 0.9rem/1.6 var(--sans);
+  color: var(--muted);
+  margin-top: 4px;
+}
 .note {
-  font: 400 0.85rem/1.6 var(--sans);
+  font: 400 0.85rem/1.58 var(--sans);
   color: var(--muted);
   background: var(--soft);
   border: 1px solid var(--line);
   border-left: 3px solid var(--accent);
   border-radius: 4px;
-  padding: 12px 16px;
+  padding: 11px 16px;
   margin-top: 18px;
 }
+.page-section:nth-of-type(even) .note { background: var(--bg); }
 .note b { color: var(--ink); }
 .keywords {
   font: 400 0.8125rem/1.6 var(--sans);
@@ -356,7 +364,7 @@ h3 {
 }
 .keywords b { color: var(--ink); font-weight: 600; }
 
-/* Flexible highlight cards (2 or 3 columns, never forced to 4) */
+/* Flexible highlight cards — full column width, crisp top accent rule */
 .highlights {
   display: grid;
   gap: 14px;
@@ -365,21 +373,22 @@ h3 {
 .highlights.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .highlights.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .highlight-card {
-  background: var(--bg);
+  background: var(--soft);
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-top: 2px solid var(--accent);
+  border-radius: 0 0 4px 4px;
   padding: 16px 18px;
 }
-.page-section:nth-of-type(odd) .highlight-card { background: var(--soft); }
+.page-section:nth-of-type(even) .highlight-card { background: var(--bg); }
 .highlight-card b {
   display: block;
-  font: 500 1.45rem/1.15 var(--serif);
+  font: 500 1.5rem/1.15 var(--serif);
   color: var(--accent);
   letter-spacing: -0.02em;
 }
 .highlight-card small {
   display: block;
-  font: 400 0.8125rem/1.45 var(--sans);
+  font: 400 0.8125rem/1.48 var(--sans);
   color: var(--muted);
   margin-top: 6px;
 }
@@ -388,28 +397,29 @@ h3 {
 .cards {
   display: grid;
   gap: 14px;
-  margin-top: 16px;
+  margin-top: 18px;
 }
 .cards.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cards.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .card {
-  background: var(--bg);
+  background: var(--soft);
   border: 1px solid var(--line);
-  border-radius: 5px;
-  padding: 16px 18px;
-  font: 400 0.875rem/1.58 var(--sans);
+  border-top: 2px solid var(--accent);
+  border-radius: 0 0 4px 4px;
+  padding: 15px 17px;
+  font: 400 0.86rem/1.56 var(--sans);
   color: var(--muted);
 }
-.page-section:nth-of-type(odd) .card { background: var(--soft); }
+.page-section:nth-of-type(even) .card { background: var(--bg); }
 .card b {
   display: block;
   font: 500 1rem/1.3 var(--serif);
   color: var(--ink);
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 .card .tag {
   display: inline-block;
-  font: 600 0.65rem/1.2 var(--sans);
+  font: 600 0.64rem/1.2 var(--sans);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
@@ -419,54 +429,40 @@ h3 {
   margin-bottom: 8px;
 }
 
-/* Compact bullet / step lists */
-ul.brief-list, ol.steps {
-  margin: 12px 0 0;
-  padding-left: 1.3em;
-  color: var(--ink);
-  font-size: 0.92rem;
-  line-height: 1.65;
-}
-ul.brief-list li, ol.steps li { margin-bottom: 8px; padding-left: 4px; }
-ul.brief-list li b, ol.steps li b { color: var(--ink); font-weight: 600; }
-ol.steps li::marker { color: var(--accent); font-weight: 600; }
-ul.spec, ol.findings {
-  margin: 12px 0 0;
+/* Lists */
+ul.brief-list, ol.steps, ul.spec, ol.findings {
+  margin: 14px 0 0;
   padding-left: 1.3em;
   font-size: 0.92rem;
   line-height: 1.65;
 }
-ul.spec li, ol.findings li { margin-bottom: 8px; }
-ol.findings li::marker { color: var(--accent); font-weight: 600; }
+ul.brief-list li, ol.steps li, ul.spec li, ol.findings li {
+  margin-bottom: 7px;
+  padding-left: 3px;
+}
+ol.steps li::marker, ol.findings li::marker { color: var(--accent); font-weight: 600; }
 
-/* Figures with Portfolio-style thin frame + click-to-enlarge */
+/* Full-width aligned figures with Portfolio thin frame + click-to-enlarge */
 figure { margin: 24px 0 0; }
-figure + figure { margin-top: 28px; }
-figure.hero-fig { margin-top: 24px; }
-figure.narrow { max-width: 680px; margin-inline: auto; }
-figure.medium { max-width: 780px; margin-inline: auto; }
+figure + figure { margin-top: 26px; }
+figure.narrow { max-width: 720px; margin: 24px auto 0; }
 .fig-frame {
   display: block;
+  width: 100%;
   padding: 6px;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 4px;
   background: #fff;
   overflow: hidden;
   transition: border-color 0.15s;
 }
-button.fig-frame {
-  width: 100%;
-  cursor: zoom-in;
-}
+button.fig-frame { cursor: zoom-in; }
 .fig-frame:hover { border-color: var(--accent); }
-.fig-frame img { width: 100%; height: auto; display: block; border-radius: 2px; }
-figure img { border-radius: 4px; border: 1px solid var(--line); background: #fff; }
-.fig-frame img { border: 0; border-radius: 2px; }
+.fig-frame img { width: 100%; height: auto; display: block; border-radius: 2px; border: 0; }
 figcaption {
-  font: 400 0.8125rem/1.55 var(--sans);
+  font: 400 0.8rem/1.5 var(--sans);
   color: var(--muted);
-  margin: 10px auto 0;
-  max-width: 62ch;
+  margin: 9px auto 0;
   text-align: center;
   text-wrap: pretty;
 }
@@ -496,18 +492,17 @@ figcaption b { color: var(--ink); font-weight: 600; }
 .tcap {
   font: 400 0.8125rem/1.5 var(--sans);
   color: var(--muted);
-  margin: 22px auto 8px;
-  max-width: 62ch;
+  margin: 22px 0 8px;
   text-align: center;
 }
 .tcap b { color: var(--ink); font-weight: 600; }
 .table-wrap, .table-scroll {
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 4px;
   background: var(--bg);
 }
-.table-wrap.narrow { max-width: 620px; margin-inline: auto; }
+.table-wrap.narrow { max-width: 680px; margin-inline: auto; }
 table {
   width: 100%;
   border-collapse: collapse;
@@ -530,6 +525,7 @@ thead th {
   color: var(--ink);
   font-size: 0.78rem;
 }
+.page-section:nth-of-type(even) thead th { background: var(--soft); }
 tbody tr:last-child td { border-bottom: 0; }
 tr.best td, tr.ours td { background: var(--tint); font-weight: 500; }
 tr.mean td, tr.total td { background: var(--soft); font-weight: 600; }
@@ -545,22 +541,21 @@ td.best { color: var(--accent); font-weight: 700; }
 .tnote {
   font: 400 0.78rem/1.5 var(--sans);
   color: var(--muted);
-  margin: 8px auto 0;
-  max-width: 62ch;
+  margin: 8px 0 0;
   text-align: center;
 }
 
 /* Equations, code & BibTeX */
 .eq {
-  background: var(--bg);
+  background: var(--soft);
   border: 1px solid var(--line);
-  border-radius: 5px;
-  padding: 10px 20px;
+  border-radius: 4px;
+  padding: 12px 20px;
   margin-top: 18px;
   overflow-x: auto;
 }
-.page-section:nth-of-type(odd) .eq { background: var(--soft); }
-.eq .where { font: 400 0.8125rem/1.55 var(--sans); color: var(--muted); margin: 8px 0 6px; }
+.page-section:nth-of-type(even) .eq { background: var(--bg); }
+.eq .where { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted); margin: 8px 0 2px; }
 code {
   background: var(--soft);
   border: 1px solid var(--line);
@@ -571,11 +566,11 @@ code {
 pre {
   background: var(--soft);
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 4px;
   padding: 16px 18px;
   overflow-x: auto;
   font: 0.8125rem/1.6 var(--mono);
-  margin: 12px 0 0;
+  margin: 0;
   white-space: pre;
   color: var(--ink);
 }
@@ -590,12 +585,15 @@ pre {
 }
 .copy:hover { background: var(--tint); border-color: var(--accent); }
 
-/* Paper / Resource callout */
+/* Paper / Poster, Code & Data section (consistent across all projects) */
 .resources {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-columns: 148px minmax(0, 1fr);
   gap: 24px;
-  align-items: start;
+  align-items: center;
+}
+.resources.landscape {
+  grid-template-columns: 220px minmax(0, 1fr);
 }
 .resources .thumb {
   display: block;
@@ -603,25 +601,39 @@ pre {
   border-radius: 4px;
   padding: 4px;
   background: #fff;
+  transition: border-color 0.15s;
 }
-.resources ul { margin: 0; padding-left: 1.2em; font-size: 0.92rem; }
-.resources li { margin-bottom: 8px; }
-.poster-preview {
-  display: block;
-  max-width: 440px;
-  margin-inline: auto;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  padding: 6px;
-  background: #fff;
+.resources .thumb:hover { border-color: var(--accent); opacity: 1; }
+.resources .thumb img { width: 100%; height: auto; display: block; border-radius: 2px; }
+.resources ul {
+  margin: 0;
+  padding-left: 1.2em;
+  font: 500 0.94rem/1.9 var(--sans);
 }
+.resources li { margin-bottom: 2px; }
+.resources li a { color: var(--accent); }
 
-/* Locked sections (preserve pageUnlock UX) */
+/* License strip — bold license type only */
+.license-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  background: var(--soft);
+  font: 600 0.85rem/1.4 var(--sans);
+  color: var(--ink);
+}
+.page-section:nth-of-type(even) .license-pill { background: var(--bg); }
+.license-pill a { color: var(--accent); }
+
+/* Locked sections (compact, frosted glass, preserves pageUnlock) */
 .locked .lock {
   position: relative;
-  min-height: 300px;
+  min-height: 230px;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 4px;
   overflow: hidden;
   background: var(--soft);
 }
@@ -632,9 +644,13 @@ pre {
   height: 100%;
   object-fit: cover;
   object-position: top;
-  opacity: 0.45;
+  opacity: 0.52;
   border: 0;
   border-radius: 0;
+}
+:root[data-theme="dark"] .locked .lock-preview {
+  opacity: 0.2;
+  filter: invert(0.9) hue-rotate(180deg);
 }
 .locked .lock-panel {
   position: relative;
@@ -642,19 +658,20 @@ pre {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 300px;
-  padding: 32px 20px;
+  gap: 8px;
+  min-height: 230px;
+  padding: 28px 20px;
   text-align: center;
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  background: color-mix(in srgb, var(--bg) 68%, transparent);
+  backdrop-filter: blur(2px);
 }
 .lock-panel svg { color: var(--accent); }
-.lock-title { font: 500 1.15rem/1.3 var(--serif); color: var(--ink); }
-.lock-text { font: 400 0.85rem/1.55 var(--sans); color: var(--muted); max-width: 36em; }
+.lock-title { font: 500 1.1rem/1.3 var(--serif); color: var(--ink); }
+.lock-text { font: 400 0.83rem/1.5 var(--sans); color: var(--muted); max-width: 36em; }
 .lock-form { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
 .lock-form input {
-  font: 0.85rem/1 var(--sans);
-  padding: 9px 14px;
+  font: 0.83rem/1 var(--sans);
+  padding: 8px 13px;
   min-width: 210px;
   border: 1px solid var(--line);
   border-radius: 4px;
@@ -662,18 +679,18 @@ pre {
   color: var(--ink);
 }
 .lock-form button {
-  font: 500 0.85rem/1 var(--sans);
-  padding: 9px 16px;
+  font: 500 0.83rem/1 var(--sans);
+  padding: 8px 16px;
   border: 1px solid var(--accent);
   border-radius: 4px;
   background: var(--accent);
   color: var(--bg);
 }
-.lock-msg { font: 400 0.8rem/1.4 var(--sans); color: var(--accent); min-height: 1.2em; }
+.lock-msg { font: 400 0.78rem/1.4 var(--sans); color: var(--accent); min-height: 1.1em; }
 .lock-request { font: 500 0.8rem/1 var(--sans); color: var(--accent); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Interactive Demo (Ball 3D / Broadcast) */
+/* Interactive Demo (scoped div.stage so td.stage is untouched!) */
 .demo-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font: 0.85rem/1.4 var(--sans); margin: 12px 0; }
 .demo-controls select, .demo-controls button {
   font: 0.85rem/1 var(--sans);
@@ -685,9 +702,9 @@ pre {
 }
 .demo-controls label { display: inline-flex; gap: 6px; align-items: center; }
 .demo-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-.demo-grid .stage, div.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 5px; overflow: hidden; border: 1px solid var(--line); }
+.demo-grid .stage, div.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 4px; overflow: hidden; border: 1px solid var(--line); }
 .demo-grid .stage video, .demo-grid .stage canvas, div.stage video, div.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.view3d { width: 100%; aspect-ratio: 16 / 9; border-radius: 5px; overflow: hidden; border: 1px solid var(--line); background: #14221a; }
+.view3d { width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; border: 1px solid var(--line); background: #14221a; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 0.8rem/1.4 var(--sans); margin-top: 8px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .swatch { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
@@ -696,7 +713,7 @@ pre {
 
 /* Decrypted chart support */
 .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.chart-fig { margin: 18px 0 22px; background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 16px; }
+.chart-fig { margin: 18px 0 22px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 16px; }
 .chart-fig h4 { font: 500 0.95rem/1.35 var(--serif); margin-bottom: 4px; }
 .chart-fig .desc { font: 0.8rem/1.45 var(--sans); color: var(--muted); margin-bottom: 8px; }
 .chart { position: relative; }
@@ -725,7 +742,7 @@ pre {
 .seg button[aria-selected="true"] { background: var(--accent); color: var(--bg); }
 .qpanel[hidden] { display: none; }
 .qlead { font: 0.875rem/1.55 var(--sans); color: var(--muted); margin-bottom: 16px; }
-fieldset.q { margin: 0 0 12px; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); min-width: 0; }
+fieldset.q { margin: 0 0 12px; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); min-width: 0; }
 fieldset.q legend { float: left; width: 100%; padding: 0; margin-bottom: 10px; font: 500 0.975rem/1.45 var(--serif); color: var(--ink); }
 fieldset.q legend .n { display: inline-block; min-width: 1.9em; font: 600 0.8rem/1 var(--sans); color: var(--accent); }
 fieldset.q .opts { clear: both; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
@@ -739,7 +756,7 @@ fieldset.q .opts { clear: both; display: grid; grid-template-columns: repeat(6, 
 .qactions button:disabled { opacity: 0.45; cursor: not-allowed; }
 .qprogress { font: 0.8125rem/1.4 var(--sans); color: var(--muted); }
 .qresults { margin-top: 24px; scroll-margin-top: 90px; }
-.rcard { padding: 14px 16px 16px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); }
+.rcard { padding: 14px 16px 16px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); }
 .rcard.main { border-color: var(--accent); }
 .rtop { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
 .rname { font: 500 1rem/1.3 var(--serif); color: var(--ink); }
@@ -793,7 +810,7 @@ dialog.image-dialog p { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted)
 
 /* Footer */
 .site-footer {
-  padding-block: 24px 36px;
+  padding-block: 24px 34px;
   background: var(--bg);
   font: 400 0.78rem/1.6 var(--sans);
   color: var(--muted);
@@ -809,11 +826,12 @@ dialog.image-dialog p { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted)
 @media (max-width: 780px) {
   .header-nav { display: none; }
   .header-inner { justify-content: space-between; padding: 12px 20px; }
-  .wrap, .wrap-wide { padding-inline: 20px; }
-  .hero-band { padding-block: 36px 32px; }
-  .page-section { padding-block: 32px; }
+  .wrap { padding-inline: 20px; }
+  .hero-band { padding-block: 34px 28px; }
+  .page-section { padding-block: 30px; }
   .highlights.cols-3, .cards.cols-3, .fig-grid-2, .trio, .chart-grid { grid-template-columns: 1fr; }
-  .resources { grid-template-columns: 104px 1fr; gap: 16px; }
+  .resources, .resources.landscape { grid-template-columns: 1fr; align-items: start; gap: 16px; }
+  .resources .thumb { max-width: 220px; }
   fieldset.q .opts { grid-template-columns: repeat(3, 1fr); }
   .seg { display: flex; }
   .seg button { flex: 1; padding: 9px 10px; font-size: 0.8rem; }
@@ -853,20 +871,18 @@ dialog.image-dialog p { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted)
 </section>
 
 <main>
-
 <section id="overview" class="page-section">
   <div class="wrap">
     <div class="section-heading">
       <span class="eyebrow">Brief</span>
       <h2>Overview</h2>
     </div>
-    <p class="lead prose">Fault diagnosis in rotating machinery is often constrained by scarce fault samples and severe class imbalance. This paper introduces an ACWGAN-GP framework pairing a 1D-CNN generator with a Temporal Convolutional Network (TCN) discriminator that doubles as a fault classifier. Validated on the 10-class CWRU bearing dataset, synthetic augmentation raises test accuracy from 95.6% to 97.9%.</p>
+    <p class="lead prose">Fault diagnosis in rotating machinery is often constrained by scarce fault samples and severe class imbalance. This paper introduces an ACWGAN-GP framework pairing a 1D-CNN generator with a Temporal Convolutional Network (TCN) discriminator that doubles as a fault classifier, raising CWRU bearing test accuracy from 95.6% to 97.9%.</p>
     <div class="highlights cols-3">
       <div class="highlight-card"><b>97.9%</b><small>Test Accuracy (100 Real + 400 Synthetic per Fault Class)</small></div>
       <div class="highlight-card"><b>0.69–0.85</b><small>Mean Pearson Correlation Between Real and Generated Spectra</small></div>
       <div class="highlight-card"><b>10 Classes</b><small>CWRU Drive-End Bearing Conditions (Normal + 9 Faults)</small></div>
     </div>
-    <p class="keywords"><b>Keywords:</b> Fault Diagnosis, Rotating Machinery, ACWGAN-GP, Temporal Convolutional Networks, Synthetic Data, CWRU Bearing Dataset</p>
   </div>
 </section>
 
@@ -876,7 +892,7 @@ dialog.image-dialog p { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted)
       <span class="eyebrow">Architecture</span>
       <h2>Method</h2>
     </div>
-    <ul class="brief-list prose">
+    <ul class="brief-list prose" style="margin-top:0">
       <li><b>Generator:</b> Maps a 100-D noise vector plus class embedding through five transposed 1D convolutions to an 1824-sample vibration sequence.</li>
       <li><b>Dual-Role Discriminator:</b> A 9-block dilated TCN (64 channels, dilations 1–256) with both a Wasserstein critic head and a 10-class fault classification head.</li>
       <li><b>Evaluation:</b> Spectral fidelity is measured with PCC, cosine similarity, KL divergence, MMD, and two-sample t-tests over FFT magnitude spectra (100 generated samples per class).</li>
@@ -890,7 +906,7 @@ dialog.image-dialog p { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted)
       <span class="eyebrow">Evaluation</span>
       <h2>Key Results</h2>
     </div>
-    <p class="tcap"><b>Table 1:</b> Test Performance of the TCN Classifier with Synthetic Augmentation (200 Test Sequences per Class)</p>
+    <p class="tcap" style="margin-top:0"><b>Table 1:</b> Test Performance of the TCN Classifier with Synthetic Augmentation (200 Test Sequences per Class)</p>
     <div class="table-wrap narrow">
       <table>
         <thead><tr><th>Samples per Fault Class</th><th>Real</th><th>Generated</th><th>Accuracy (%)</th><th>F1-Score</th></tr></thead>
@@ -933,9 +949,7 @@ dialog.image-dialog p { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted)
     </div>
     <div class="resources">
       <a class="thumb" href="https://ieeexplore.ieee.org/document/11090096"><img src="assets/fft_real_vs_generated.png" alt="Preview of PHM 2025 rotating machinery paper figures" loading="lazy"></a>
-      <ul>
-        <li><a href="https://ieeexplore.ieee.org/document/11090096">Paper (IEEE Xplore)</a></li><li><a href="https://doi.org/10.1049/icp.2025.2364">DOI</a></li><li><a href="https://github.com/Ritabrata-Chakraborty/An-Efficient-Approach-for-Synthetic-Data-Generation-and-Fault-Diagnosis-for-Rotating-Machinery">Code (GitHub)</a></li><li><a href="https://engineering.case.edu/bearingdatacenter">Data (CWRU)</a></li>
-      </ul>
+      <ul><li><a href="https://ieeexplore.ieee.org/document/11090096">Paper (IEEE Xplore)</a></li><li><a href="https://doi.org/10.1049/icp.2025.2364">DOI</a></li><li><a href="https://github.com/Ritabrata-Chakraborty/An-Efficient-Approach-for-Synthetic-Data-Generation-and-Fault-Diagnosis-for-Rotating-Machinery">Code (GitHub)</a></li><li><a href="https://engineering.case.edu/bearingdatacenter">Data (CWRU)</a></li></ul>
     </div>
   </div>
 </section>
@@ -947,7 +961,7 @@ dialog.image-dialog p { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted)
         <span class="eyebrow">Reference</span>
         <h2>Citation</h2>
       </div>
-      <button class="copy" type="button" onclick="var pre=this.closest('section').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){var b=this;b.textContent='Copied';setTimeout(function(){b.textContent='Copy BibTeX'},1500)}.bind(this))">Copy BibTeX</button>
+      <button class="copy" type="button" onclick="var pre=this.closest('section').querySelector('pre'),b=this;navigator.clipboard.writeText(pre.innerText).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy BibTeX'},1500)})">Copy BibTeX</button>
     </div>
     <pre id="bib">@inproceedings{chakraborty2025efficient,
   title     = {An Efficient Approach for Synthetic Data Generation and
@@ -972,7 +986,7 @@ dialog.image-dialog p { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted)
       <span class="eyebrow">Terms</span>
       <h2>License</h2>
     </div>
-    <p class="note" style="margin-top:0"><b>IET Conference Proceedings Copyright</b></p>
+    <p class="license-pill">IET Conference Proceedings Copyright</p>
   </div>
 </section>
 </main>
