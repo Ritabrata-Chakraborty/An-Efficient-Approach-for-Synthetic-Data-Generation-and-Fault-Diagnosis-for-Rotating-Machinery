@@ -345,8 +345,19 @@ h3 {
   margin: 24px 0 10px;
 }
 .page-section p + p { margin-top: 0.85em; }
-.prose { color: var(--ink); text-align: justify; hyphens: auto; text-wrap: pretty; }
-.lead { font-size: 1.01rem; line-height: 1.7; color: var(--ink); text-align: justify; hyphens: auto; text-wrap: pretty; }
+.prose { color: var(--ink); text-align: justify; text-justify: inter-word; hyphens: auto; text-wrap: pretty; }
+.lead { font-size: 1.01rem; line-height: 1.7; color: var(--ink); text-align: justify; text-justify: inter-word; hyphens: auto; text-wrap: pretty; }
+.page-section p:not(.lock-title):not(.lock-text):not(.lock-msg):not(.tcap):not(.tnote):not(.license-pill):not(.status):not(.qprogress):not(.rdesc):not(.rcap) {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+.page-section li {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+.resources li { text-align: left; hyphens: none; }
 .section-sub {
   font: 400 0.9rem/1.6 var(--sans);
   color: var(--muted);
@@ -418,6 +429,9 @@ h3 {
   padding: 15px 17px;
   font: 400 0.86rem/1.56 var(--sans);
   color: var(--muted);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
 }
 .page-section:nth-of-type(even) .card { background: var(--bg); }
 .card b {
@@ -524,9 +538,10 @@ figcaption b { color: var(--ink); font-weight: 600; }
   background: var(--bg);
   margin-inline: auto;
 }
-.table-wrap.narrow { max-width: 680px; margin-inline: auto; }
+.table-wrap.narrow { width: 100%; max-width: 100%; margin-inline: auto; }
 table {
   width: 100%;
+  margin-inline: auto;
   border-collapse: collapse;
   table-layout: auto;
   font: 400 clamp(0.69rem, 0.72vw + 0.14rem, 0.8rem)/1.35 var(--sans);
@@ -535,13 +550,13 @@ table {
 th, td {
   padding: 6px 7px;
   border-bottom: 1px solid var(--line);
-  text-align: center;
+  text-align: center !important;
   white-space: normal;
   word-break: normal;
   overflow-wrap: break-word;
   vertical-align: middle;
 }
-table.text th, table.text td { text-align: left; white-space: normal; }
+table.text th, table.text td { text-align: center !important; white-space: normal; }
 thead th {
   background: var(--surface);
   font-weight: 600;
@@ -560,6 +575,7 @@ tr.group td {
   color: var(--accent);
   background: transparent;
   padding-top: 14px;
+  text-align: center !important;
 }
 td.best { color: var(--accent); font-weight: 700; }
 .tnote {
@@ -803,7 +819,7 @@ fieldset.q .opts { clear: both; display: grid; grid-template-columns: repeat(6, 
 .rlegend .k-avg { width: 2px; height: 12px; background: var(--muted); }
 .rlegend .k-band { width: 16px; height: 7px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 36%, var(--line)); }
 .rlegend .k-ref { width: 8px; height: 8px; background: var(--ink); opacity: 0.8; transform: rotate(45deg); }
-.qnote { font: 0.78rem/1.55 var(--sans); color: var(--muted); margin-top: 20px; }
+.qnote { font: 0.78rem/1.55 var(--sans); color: var(--muted); margin-top: 20px; text-align: justify; hyphens: auto; }
 
 /* Lightbox dialog (Portfolio style) */
 dialog.image-dialog {
