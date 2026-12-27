@@ -6,8 +6,6 @@
 <title>An Efficient Approach for Synthetic Data Generation and Fault Diagnosis for Rotating Machinery</title>
 <meta name="description" content="ACWGAN-GP with a TCN discriminator and 1D-CNN generator for synthetic vibration data and bearing fault diagnosis on the CWRU dataset. PHM 2025, IET Conference Proceedings.">
 <link rel="canonical" href="https://ritabrata-chakraborty.github.io/An-Efficient-Approach-for-Synthetic-Data-Generation-and-Fault-Diagnosis-for-Rotating-Machinery/">
-
-<!-- Google Scholar (Highwire Press) -->
 <meta name="citation_title" content="An Efficient Approach for Synthetic Data Generation and Fault Diagnosis for Rotating Machinery">
 <meta name="citation_author" content="Chakraborty, Ritabrata">
 <meta name="citation_author_institution" content="Department of Mechanical Engineering, BITS Pilani, Pilani, India">
@@ -27,15 +25,12 @@
 <meta name="citation_language" content="en">
 <meta name="citation_keywords" content="Fault Diagnosis; Rotating Machinery; Generative Adversarial Network; ACWGAN-GP; Temporal Convolutional Network; Synthetic Data Generation; Class Imbalance; CWRU Bearing Dataset">
 <meta name="citation_abstract_html_url" content="https://ritabrata-chakraborty.github.io/An-Efficient-Approach-for-Synthetic-Data-Generation-and-Fault-Diagnosis-for-Rotating-Machinery/">
-
-<!-- Open Graph / social -->
 <meta property="og:type" content="article">
 <meta property="og:title" content="An Efficient Approach for Synthetic Data Generation and Fault Diagnosis for Rotating Machinery">
 <meta property="og:description" content="ACWGAN-GP (TCN discriminator, 1D-CNN generator) for synthetic vibration data and bearing fault diagnosis. PHM 2025.">
 <meta property="og:url" content="https://ritabrata-chakraborty.github.io/An-Efficient-Approach-for-Synthetic-Data-Generation-and-Fault-Diagnosis-for-Rotating-Machinery/">
 <meta property="og:image" content="https://ritabrata-chakraborty.github.io/An-Efficient-Approach-for-Synthetic-Data-Generation-and-Fault-Diagnosis-for-Rotating-Machinery/assets/fft_real_vs_generated.png">
 <meta name="twitter:card" content="summary_large_image">
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,251 +54,887 @@
   "isBasedOn": "https://github.com/Ritabrata-Chakraborty/An-Efficient-Approach-for-Synthetic-Data-Generation-and-Fault-Diagnosis-for-Rotating-Machinery"
 }
 </script>
-
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --sans: "Inter", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f3f5f1;
+  --soft: #f7f7f4;
+  --ink: #252c28;
+  --muted: #647068;
+  --accent: #365a48;
+  --line: #dce2db;
+  --tint: #e6ece4;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   --mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
-  --bg: #f8faf9; --fg: #1a1e1d; --muted: #59625f; --rule: #dde3e1;
-  --card: #ffffff; --accent: #0f6b5c; --accent-soft: #e3f1ee; --code: #edf2f0; --head: #f0f4f3;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #111615; --fg: #e8eceb; --muted: #9fa9a6; --rule: #29302e;
-    --card: #181e1d; --accent: #6fd1bd; --accent-soft: #17302b; --code: #1b2120; --head: #1d2422;
-  }
+  /* Compatibility aliases for interactive demos & decrypted vault sections */
+  --fg: var(--ink);
+  --rule: var(--line);
+  --card: var(--bg);
+  --accent-soft: var(--tint);
+  --code: var(--soft);
+  --head: var(--surface);
+  --c-ours: #365a48;
+  --c-cut: #b8841f;
+  --c-lm: #2a7f62;
+  --c-b3d: #2f6690;
+  --c-knn: #7b847e;
+  --c-loco: #8e5a7f;
 }
 :root[data-theme="dark"] {
-  --bg: #111615; --fg: #e8eceb; --muted: #9fa9a6; --rule: #29302e;
-  --card: #181e1d; --accent: #6fd1bd; --accent-soft: #17302b; --code: #1b2120; --head: #1d2422;
+  color-scheme: dark;
+  --bg: #171e1a;
+  --surface: #232e27;
+  --soft: #1d2620;
+  --ink: #e9eee8;
+  --muted: #b0bcb2;
+  --accent: #b2cdb7;
+  --line: #3d4d42;
+  --tint: #2d3b31;
+  --c-ours: #b2cdb7;
+  --c-cut: #e5b85c;
+  --c-lm: #67c2a3;
+  --c-b3d: #7eb2dd;
+  --c-knn: #9ea8a1;
+  --c-loco: #d49ec2;
 }
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 86px; -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; background: var(--bg); color: var(--fg);
-  font: 18px/1.7 var(--serif);
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 0.96875rem/1.72 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
-header { padding: 64px 0 34px; text-align: center; border-bottom: 1px solid var(--rule); }
-.kicker { font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
-h1 { font-size: clamp(26px, 4.2vw, 38px); line-height: 1.18; margin: 18px auto 22px; max-width: 24em; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
-.authors { font-size: 19px; margin: 0 0 8px; }
-.authors .name { white-space: nowrap; }
-.authors a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
-.authors a:hover { text-decoration-color: var(--accent); }
-.affil { font: 14px/1.55 var(--sans); color: var(--muted); margin: 0; }
-.citeline { font: 13px/1.5 var(--sans); color: var(--muted); margin: 14px auto 0; max-width: 46em; text-wrap: balance; }
-.citeline a { color: var(--muted); }
-.buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
-.btn {
-  display: inline-flex; align-items: center; font: 600 14px/1 var(--sans); color: var(--bg); background: var(--fg);
-  padding: 11px 20px; border: 1px solid var(--fg); border-radius: 999px; text-decoration: none; transition: opacity .15s;
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { opacity: 0.85; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
-.btn.ghost { background: transparent; color: var(--fg); border-color: var(--rule); }
-.btn.ghost:hover { border-color: var(--muted); opacity: 1; }
-.btn:hover { opacity: .85; }
-section { padding: 44px 0; border-bottom: 1px solid var(--rule); }
-h2 { font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 20px; }
-h3 { font: 600 16px/1.4 var(--sans); margin: 32px 0 12px; }
-p { margin: 0 0 1em; }
-section > p, section li { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4, p, figure { margin: 0; }
+h1, h2, h3, h4 { font-weight: 500; }
 sub, sup { line-height: 0; }
-.keywords { font: 14px/1.6 var(--sans); color: var(--muted); margin: 0; text-align: left; hyphens: manual; }
-.keywords b { color: var(--fg); font-weight: 600; }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0; }
-.stat { background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 18px; }
-.stat b { display: block; font: 700 27px/1.15 var(--serif); color: var(--accent); white-space: nowrap; }
-.stat small { display: block; font: 13.5px/1.45 var(--sans); color: var(--muted); margin-top: 6px; }
-.note { font: 14px/1.6 var(--sans); color: var(--muted); background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 8px; padding: 12px 16px; margin: 22px 0 0; text-align: left; }
-ul.spec { margin: 0 0 1em; padding-left: 1.2em; }
-ul.spec li { margin-bottom: .35em; }
-figure { margin: 28px 0; }
-figure a { display: block; }
-figure img { width: 100%; height: auto; display: block; border-radius: 8px; background: #fff; border: 1px solid var(--rule); }
-figure.narrow { max-width: 720px; margin-left: auto; margin-right: auto; }
-figcaption { text-wrap: balance; font: 14px/1.6 var(--sans); color: var(--muted); margin: 12px auto 0; max-width: 46em; text-align: center; }
-figcaption b { color: var(--fg); }
-.table-wrap { overflow-x: auto; margin: 0 0 28px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); }
-table { width: 100%; border-collapse: collapse; font: 15px/1.45 var(--serif); }
-th, td { padding: 9px 11px; border-bottom: 1px solid var(--rule); text-align: center; vertical-align: middle; }
-thead th { background: var(--head); font-weight: 600; font-size: 14px; line-height: 1.35; color: var(--fg); }
-tbody tr:last-child td { border-bottom: 0; }
-td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-tr.best td { background: var(--accent-soft); }
-tr.mean td { font-weight: 600; background: var(--head); }
-.tcap { font: 14px/1.6 var(--sans); color: var(--muted); margin: 0 auto 10px; max-width: 46em; text-align: center; text-wrap: balance; }
-.tcap b { color: var(--fg); }
-.table-wrap + .tnote { margin-top: -18px; }
-.tnote { font: 13px/1.55 var(--sans); color: var(--muted); margin: 8px auto 28px; max-width: 46em; text-align: center; text-wrap: balance; }
-pre {
-  background: var(--code); border: 1px solid var(--rule); border-radius: 8px;
-  padding: 16px 18px; overflow-x: auto; font: 13px/1.6 var(--mono); margin: 0; white-space: pre;
+
+.wrap { max-width: 960px; margin-inline: auto; padding-inline: 28px; }
+.wrap-wide { max-width: 1120px; margin-inline: auto; padding-inline: 28px; }
+
+/* Sticky Portfolio-style header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
 }
-code { font: .86em var(--mono); background: var(--code); padding: 1px 5px; border-radius: 4px; }
-.head-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-.head-row h2 { margin: 0; }
-.copy { font: 600 12px/1 var(--sans); background: var(--accent-soft); color: var(--accent); border: 0; border-radius: 6px; padding: 7px 10px; cursor: pointer; }
-a { color: var(--accent); text-underline-offset: 2px; }
-footer { padding: 32px 0 56px; font: 13px/1.7 var(--sans); color: var(--muted); text-align: center; }
-@media (max-width: 760px) {
-  .stats { grid-template-columns: repeat(2, 1fr); }
+.header-inner {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.wordmark {
+  font: 500 1.05rem/1.2 var(--serif);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.wordmark:hover { color: var(--accent); opacity: 1; }
+.wordmark span {
+  display: block;
+  font: 500 0.65rem/1.4 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.header-nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.header-nav a {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.header-nav a:hover { color: var(--accent); opacity: 1; }
+.theme-toggle {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Hero band */
+.hero-band {
+  background: var(--bg);
+  padding-block: 52px 44px;
+  border-bottom: 1px solid var(--line);
+}
+.eyebrow {
+  display: inline-block;
+  font: 600 0.72rem/1.4 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.hero-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 14px;
+}
+.pill-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font: 500 0.6875rem/1.2 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hero-band h1 {
+  font: 500 clamp(1.95rem, 3.8vw, 2.75rem)/1.12 var(--serif);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  max-width: 26ch;
+  text-wrap: balance;
+}
+.hero-subtitle {
+  font: 400 clamp(1rem, 1.8vw, 1.2rem)/1.45 var(--serif);
+  color: var(--muted);
+  margin-top: 10px;
+  max-width: 58ch;
+  text-wrap: pretty;
+}
+.hero-meta {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.authors {
+  font: 500 0.95rem/1.5 var(--sans);
+  color: var(--ink);
+}
+.authors a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.authors a:hover { color: var(--accent); text-decoration-color: var(--accent); opacity: 1; }
+.affil, .citeline {
+  font: 400 0.8125rem/1.55 var(--sans);
+  color: var(--muted);
+}
+.citeline a { color: var(--muted); }
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 22px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  min-height: 38px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--accent);
+  font: 500 0.8125rem/1 var(--sans);
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.btn:hover { background: var(--tint); border-color: var(--accent); opacity: 1; }
+.btn.solid {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+.btn.solid:hover { opacity: 0.9; background: var(--accent); }
+.btn svg { flex-shrink: 0; }
+
+/* Alternating full-width sections (Portfolio signature) */
+.page-section {
+  padding-block: 44px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.page-section:nth-of-type(even) {
+  background: var(--surface);
+}
+.page-section:not(.locked) > *:not(.wrap) {
+  max-width: 960px;
+  margin-inline: auto;
+  padding-inline: 28px;
+}
+.page-section:not(.locked) > h2:first-child {
+  font: 500 1.55rem/1.2 var(--serif);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+.section-heading {
+  margin-bottom: 20px;
+}
+.section-heading h2 {
+  font: 500 1.55rem/1.2 var(--serif);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-top: 4px;
+}
+.head-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.head-row h2 {
+  font: 500 1.55rem/1.2 var(--serif);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-top: 4px;
+}
+h3 {
+  font: 500 1.15rem/1.35 var(--serif);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 26px 0 10px;
+}
+.page-section p + p { margin-top: 0.9em; }
+.prose { max-width: 72ch; color: var(--ink); }
+.prose p { color: var(--ink); text-wrap: pretty; }
+.lead { font-size: 1.02rem; line-height: 1.72; color: var(--ink); }
+.note {
+  font: 400 0.85rem/1.6 var(--sans);
+  color: var(--muted);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin-top: 18px;
+}
+.note b { color: var(--ink); }
+.keywords {
+  font: 400 0.8125rem/1.6 var(--sans);
+  color: var(--muted);
+  margin-top: 16px;
+}
+.keywords b { color: var(--ink); font-weight: 600; }
+
+/* Flexible highlight cards (2 or 3 columns, never forced to 4) */
+.highlights {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+.highlights.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.highlights.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.highlight-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 16px 18px;
+}
+.page-section:nth-of-type(odd) .highlight-card { background: var(--soft); }
+.highlight-card b {
+  display: block;
+  font: 500 1.45rem/1.15 var(--serif);
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+.highlight-card small {
+  display: block;
+  font: 400 0.8125rem/1.45 var(--sans);
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* Info / step cards */
+.cards {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+.cards.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cards.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 16px 18px;
+  font: 400 0.875rem/1.58 var(--sans);
+  color: var(--muted);
+}
+.page-section:nth-of-type(odd) .card { background: var(--soft); }
+.card b {
+  display: block;
+  font: 500 1rem/1.3 var(--serif);
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.card .tag {
+  display: inline-block;
+  font: 600 0.65rem/1.2 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--tint);
+  padding: 3px 7px;
+  border-radius: 3px;
+  margin-bottom: 8px;
+}
+
+/* Compact bullet / step lists */
+ul.brief-list, ol.steps {
+  margin: 12px 0 0;
+  padding-left: 1.3em;
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+ul.brief-list li, ol.steps li { margin-bottom: 8px; padding-left: 4px; }
+ul.brief-list li b, ol.steps li b { color: var(--ink); font-weight: 600; }
+ol.steps li::marker { color: var(--accent); font-weight: 600; }
+ul.spec, ol.findings {
+  margin: 12px 0 0;
+  padding-left: 1.3em;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+ul.spec li, ol.findings li { margin-bottom: 8px; }
+ol.findings li::marker { color: var(--accent); font-weight: 600; }
+
+/* Figures with Portfolio-style thin frame + click-to-enlarge */
+figure { margin: 24px 0 0; }
+figure + figure { margin-top: 28px; }
+figure.hero-fig { margin-top: 24px; }
+figure.narrow { max-width: 680px; margin-inline: auto; }
+figure.medium { max-width: 780px; margin-inline: auto; }
+.fig-frame {
+  display: block;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+button.fig-frame {
+  width: 100%;
+  cursor: zoom-in;
+}
+.fig-frame:hover { border-color: var(--accent); }
+.fig-frame img { width: 100%; height: auto; display: block; border-radius: 2px; }
+figure img { border-radius: 4px; border: 1px solid var(--line); background: #fff; }
+.fig-frame img { border: 0; border-radius: 2px; }
+figcaption {
+  font: 400 0.8125rem/1.55 var(--sans);
+  color: var(--muted);
+  margin: 10px auto 0;
+  max-width: 62ch;
+  text-align: center;
+  text-wrap: pretty;
+}
+figcaption b { color: var(--ink); font-weight: 600; }
+.fig-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+  align-items: start;
+}
+.fig-grid-2 figure { margin: 0; }
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.trio .sub span {
+  display: block;
+  font: 500 0.78rem/1.4 var(--sans);
+  color: var(--muted);
+  text-align: center;
+  margin-top: 7px;
+}
+
+/* Tables */
+.tcap {
+  font: 400 0.8125rem/1.5 var(--sans);
+  color: var(--muted);
+  margin: 22px auto 8px;
+  max-width: 62ch;
+  text-align: center;
+}
+.tcap b { color: var(--ink); font-weight: 600; }
+.table-wrap, .table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+}
+.table-wrap.narrow { max-width: 620px; margin-inline: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 0.84rem/1.45 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+th, td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+th:first-child, td:first-child, td.stage, table.text th, table.text td {
+  text-align: left;
+}
+table.text th, table.text td { white-space: normal; }
+thead th {
+  background: var(--surface);
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 0.78rem;
+}
+tbody tr:last-child td { border-bottom: 0; }
+tr.best td, tr.ours td { background: var(--tint); font-weight: 500; }
+tr.mean td, tr.total td { background: var(--soft); font-weight: 600; }
+tr.group td {
+  font: 600 0.72rem/1.2 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: transparent;
+  padding-top: 14px;
+}
+td.best { color: var(--accent); font-weight: 700; }
+.tnote {
+  font: 400 0.78rem/1.5 var(--sans);
+  color: var(--muted);
+  margin: 8px auto 0;
+  max-width: 62ch;
+  text-align: center;
+}
+
+/* Equations, code & BibTeX */
+.eq {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 10px 20px;
+  margin-top: 18px;
+  overflow-x: auto;
+}
+.page-section:nth-of-type(odd) .eq { background: var(--soft); }
+.eq .where { font: 400 0.8125rem/1.55 var(--sans); color: var(--muted); margin: 8px 0 6px; }
+code {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  padding: 1px 5px;
+  border-radius: 3px;
+  font: 0.85em var(--mono);
+}
+pre {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font: 0.8125rem/1.6 var(--mono);
+  margin: 12px 0 0;
+  white-space: pre;
+  color: var(--ink);
+}
+.page-section:nth-of-type(even) pre { background: var(--bg); }
+.copy {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font: 500 0.75rem/1 var(--sans);
+  color: var(--accent);
+}
+.copy:hover { background: var(--tint); border-color: var(--accent); }
+
+/* Paper / Resource callout */
+.resources {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.resources .thumb {
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 4px;
+  background: #fff;
+}
+.resources ul { margin: 0; padding-left: 1.2em; font-size: 0.92rem; }
+.resources li { margin-bottom: 8px; }
+.poster-preview {
+  display: block;
+  max-width: 440px;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 6px;
+  background: #fff;
+}
+
+/* Locked sections (preserve pageUnlock UX) */
+.locked .lock {
+  position: relative;
+  min-height: 300px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--soft);
+}
+.locked .lock-preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  opacity: 0.45;
+  border: 0;
+  border-radius: 0;
+}
+.locked .lock-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 300px;
+  padding: 32px 20px;
+  text-align: center;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+}
+.lock-panel svg { color: var(--accent); }
+.lock-title { font: 500 1.15rem/1.3 var(--serif); color: var(--ink); }
+.lock-text { font: 400 0.85rem/1.55 var(--sans); color: var(--muted); max-width: 36em; }
+.lock-form { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
+.lock-form input {
+  font: 0.85rem/1 var(--sans);
+  padding: 9px 14px;
+  min-width: 210px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.lock-form button {
+  font: 500 0.85rem/1 var(--sans);
+  padding: 9px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--bg);
+}
+.lock-msg { font: 400 0.8rem/1.4 var(--sans); color: var(--accent); min-height: 1.2em; }
+.lock-request { font: 500 0.8rem/1 var(--sans); color: var(--accent); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Interactive Demo (Ball 3D / Broadcast) */
+.demo-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font: 0.85rem/1.4 var(--sans); margin: 12px 0; }
+.demo-controls select, .demo-controls button {
+  font: 0.85rem/1 var(--sans);
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.demo-controls label { display: inline-flex; gap: 6px; align-items: center; }
+.demo-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 5px; overflow: hidden; border: 1px solid var(--line); }
+.stage video, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.view3d { width: 100%; aspect-ratio: 16 / 9; border-radius: 5px; overflow: hidden; border: 1px solid var(--line); background: #14221a; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 0.8rem/1.4 var(--sans); margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
+.scrub { width: 100%; accent-color: var(--accent); }
+.status { font: 0.8125rem/1.4 var(--sans); color: var(--muted); }
+
+/* Decrypted chart support */
+.chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.chart-fig { margin: 18px 0 22px; background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 16px; }
+.chart-fig h4 { font: 500 0.95rem/1.35 var(--serif); margin-bottom: 4px; }
+.chart-fig .desc { font: 0.8rem/1.45 var(--sans); color: var(--muted); margin-bottom: 8px; }
+.chart { position: relative; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { font: 12px var(--sans); fill: var(--muted); }
+.chart text.cat, .chart text.val { fill: var(--ink); }
+.chart .grid { stroke: var(--line); }
+.chart .base { stroke: var(--muted); }
+.chart .line { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+.chart .line.dash { stroke-dasharray: 5 4; }
+.chart .dot { stroke: var(--bg); stroke-width: 2; }
+.chart .hit { fill: transparent; cursor: crosshair; }
+.chart .cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font: 0.78rem/1.4 var(--sans); margin-top: 8px; }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); margin-right: 4px; }
+.sw.dash { height: 3px; width: 16px; background: repeating-linear-gradient(90deg, var(--c) 0 5px, transparent 5px 8px); }
+.chart-tip { position: absolute; z-index: 3; pointer-events: none; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; font: 0.78rem/1.5 var(--sans); box-shadow: 0 8px 24px #0002; white-space: nowrap; }
+.chart-switch { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; margin: 4px 0 10px; background: var(--soft); }
+.chart-switch button { font: 500 0.75rem/1 var(--sans); padding: 6px 12px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); }
+.chart-switch button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+
+/* Questionnaire (Primal World Beliefs) */
+.seg { display: inline-flex; margin: 8px 0 22px; padding: 4px; gap: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); }
+.seg button { font: 500 0.85rem/1 var(--sans); padding: 9px 18px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); }
+.seg button[aria-selected="true"] { background: var(--accent); color: var(--bg); }
+.qpanel[hidden] { display: none; }
+.qlead { font: 0.875rem/1.55 var(--sans); color: var(--muted); margin-bottom: 16px; }
+fieldset.q { margin: 0 0 12px; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); min-width: 0; }
+fieldset.q legend { float: left; width: 100%; padding: 0; margin-bottom: 10px; font: 500 0.975rem/1.45 var(--serif); color: var(--ink); }
+fieldset.q legend .n { display: inline-block; min-width: 1.9em; font: 600 0.8rem/1 var(--sans); color: var(--accent); }
+fieldset.q .opts { clear: both; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.opts input { position: absolute; opacity: 0; pointer-events: none; }
+.opts label { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 40px; padding: 6px; font: 500 0.75rem/1.25 var(--sans); color: var(--muted); border: 1px solid var(--line); border-radius: 4px; background: var(--soft); cursor: pointer; }
+.opts label:hover { border-color: var(--accent); color: var(--ink); }
+.opts input:checked + label { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.qactions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.qactions button { font: 500 0.85rem/1 var(--sans); padding: 10px 18px; border-radius: 4px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); }
+.qactions button.ghost { background: transparent; color: var(--accent); border-color: var(--line); }
+.qactions button:disabled { opacity: 0.45; cursor: not-allowed; }
+.qprogress { font: 0.8125rem/1.4 var(--sans); color: var(--muted); }
+.qresults { margin-top: 24px; scroll-margin-top: 90px; }
+.rcard { padding: 14px 16px 16px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); }
+.rcard.main { border-color: var(--accent); }
+.rtop { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.rname { font: 500 1rem/1.3 var(--serif); color: var(--ink); }
+.rdesc { font: 0.8rem/1.45 var(--sans); color: var(--muted); margin-top: 2px; }
+.rscore { font: 500 1.45rem/1 var(--serif); color: var(--accent); white-space: nowrap; }
+.rscore small { font: 400 0.8rem/1 var(--sans); color: var(--muted); }
+.rtrack { position: relative; height: 10px; margin: 18px 0 20px; border-radius: 999px; background: var(--line); }
+.rband { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: color-mix(in srgb, var(--muted) 36%, var(--line)); }
+.ravg { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--muted); }
+.rref { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: var(--ink); transform: rotate(45deg); opacity: 0.8; }
+.ryou { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); box-shadow: 0 0 0 1px var(--accent); }
+.rtick { position: absolute; top: 16px; transform: translateX(-50%); font: 11px/1 var(--sans); color: var(--muted); }
+.rcap { font: 0.8125rem/1.5 var(--sans); margin-top: 8px; }
+.rcap .dir { color: var(--accent); font-weight: 600; }
+.rlegend { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 0.78rem/1.4 var(--sans); color: var(--muted); margin: 4px 0 12px; }
+.rlegend span { display: inline-flex; align-items: center; gap: 6px; }
+.rlegend i { display: inline-block; }
+.rlegend .k-you { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.rlegend .k-avg { width: 2px; height: 12px; background: var(--muted); }
+.rlegend .k-band { width: 16px; height: 7px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 36%, var(--line)); }
+.rlegend .k-ref { width: 8px; height: 8px; background: var(--ink); opacity: 0.8; transform: rotate(45deg); }
+.qnote { font: 0.78rem/1.55 var(--sans); color: var(--muted); margin-top: 20px; }
+
+/* Lightbox dialog (Portfolio style) */
+dialog.image-dialog {
+  max-width: min(1050px, 94vw);
+  max-height: 94vh;
+  width: fit-content;
+  padding: 46px 16px 16px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 20px 80px #0006;
+}
+dialog.image-dialog::backdrop { background: #000b; }
+dialog.image-dialog img { max-height: 74vh; width: auto; max-width: 100%; margin: auto; background: #fff; border: 0; }
+dialog.image-dialog p { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted); margin-top: 12px; max-width: 820px; text-align: center; }
+.close-dialog {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 5px 12px;
+  font: 500 0.8rem/1 var(--sans);
+  color: var(--ink);
+}
+.close-dialog:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Footer */
+.site-footer {
+  padding-block: 24px 36px;
+  background: var(--bg);
+  font: 400 0.78rem/1.6 var(--sans);
+  color: var(--muted);
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+.site-footer a { color: var(--accent); }
+
+@media (max-width: 780px) {
+  .header-nav { display: none; }
+  .header-inner { justify-content: space-between; padding: 12px 20px; }
+  .wrap, .wrap-wide { padding-inline: 20px; }
+  .hero-band { padding-block: 36px 32px; }
+  .page-section { padding-block: 32px; }
+  .highlights.cols-3, .cards.cols-3, .fig-grid-2, .trio, .chart-grid { grid-template-columns: 1fr; }
+  .resources { grid-template-columns: 104px 1fr; gap: 16px; }
+  fieldset.q .opts { grid-template-columns: repeat(3, 1fr); }
+  .seg { display: flex; }
+  .seg button { flex: 1; padding: 9px 10px; font-size: 0.8rem; }
 }
 @media (max-width: 560px) {
-  body { font-size: 17px; }
-  header { padding: 40px 0 28px; }
-  section { padding: 36px 0; }
-  .stats { gap: 10px; }
-  .stat { padding: 14px; }
-  .stat b { font-size: 23px; }
-  .buttons { gap: 8px; }
-  .btn { padding: 9px 14px; font-size: 13px; }
+  .highlights.cols-2, .cards.cols-2 { grid-template-columns: 1fr; }
 }
-.theme-toggle { position: fixed; top: 14px; right: 14px; z-index: 10; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--rule); background: var(--card); color: var(--fg); cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.08); transition: border-color .15s; }
-.theme-toggle:hover { border-color: var(--muted); }
-.theme-toggle svg { width: 18px; height: 18px; }
-.theme-toggle .sun { display: none; }
-:root[data-theme="dark"] .theme-toggle .sun { display: block; }
-:root[data-theme="dark"] .theme-toggle .moon { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
-  :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 </style>
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
-<button class="theme-toggle" type="button" aria-label="Switch between light and dark theme" title="Light / dark theme" onclick="var d=document.documentElement,c=d.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=c==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}">
-  <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-  <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-</button>
-
-<header>
-  <div class="wrap">
-    <div class="kicker">PHM 2025 &middot; IET Conference Proceedings</div>
-    <h1>An Efficient Approach for Synthetic Data Generation and Fault Diagnosis for Rotating Machinery</h1>
-    <p class="authors">
-      <span class="name"><a href="https://scholar.google.com/citations?user=JikCewwAAAAJ&amp;hl=en">Ritabrata Chakraborty</a><sup>1</sup></span>,
-      <span class="name">Tauheed Mian<sup>2,3</sup></span> and
-      <span class="name">Pradeep Kundu<sup>2,3,4</sup></span>
-    </p>
-    <p class="affil"><sup>1</sup>Department of Mechanical Engineering, BITS&nbsp;Pilani, Pilani, India</p>
-    <p class="affil"><sup>2</sup>LMSD, Department of Mechanical Engineering, KU&nbsp;Leuven, Leuven, Belgium</p>
-    <p class="affil"><sup>3</sup>M-Group, Campus Bruges, KU&nbsp;Leuven, Bruges, Belgium &middot; <sup>4</sup>Leuven Institute for AI, KU&nbsp;Leuven, Belgium</p>
-    <p class="citeline">15th Prognostics and System Health Management Conference (PHM&nbsp;2025), KU&nbsp;Leuven, Belgium, June 2025 &middot; IET Conference Proceedings 2025(10):&nbsp;241–247 &middot; <a href="https://doi.org/10.1049/icp.2025.2364">doi:10.1049/icp.2025.2364</a></p>
-    <div class="buttons">
-      <a class="btn" href="https://ieeexplore.ieee.org/document/11090096">Paper</a>
-      <a class="btn ghost" href="https://github.com/Ritabrata-Chakraborty/An-Efficient-Approach-for-Synthetic-Data-Generation-and-Fault-Diagnosis-for-Rotating-Machinery">Code</a>
-      <a class="btn ghost" href="https://doi.org/10.1049/icp.2025.2364">DOI</a>
-      <a class="btn ghost" href="#citation">Cite</a>
-    </div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="https://ritabrata-chakraborty.github.io/Portfolio/">Ritabrata Chakraborty<span>Paper Brief · PHM 2025</span></a>
+    <nav class="header-nav" aria-label="Page Navigation"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">Dark</button>
   </div>
 </header>
 
-<main class="wrap">
-
-<section id="abstract">
-  <h2>Abstract</h2>
-  <p>Fault diagnosis in rotating machinery is often hindered by the scarcity of fault samples and the resulting class imbalance. Generative Adversarial Networks (GANs) are effective at dealing with this issue. In this work, an efficient Auxiliary Classifier Wasserstein GAN with Gradient Penalty (ACWGAN-GP)-based framework for synthetic data generation and fault classification has been implemented. This approach leverages a Temporal Convolutional Network (TCN) discriminator and a 1D-CNN generator. Both models incorporate positional embeddings, enabling a single trained network to generate diverse time-series representations that mimic the variability observed in real-world data. To ensure and evaluate the quality of the generated samples, statistical similarity was evaluated using four popular methods: Pearson Correlation Coefficient (PCC), Cosine Similarity (CS), Kullback-Leibler Divergence (KLDiv), and Maximum Mean Discrepancy (MMD). The generated data effectively augment the limited number of fault samples, mitigating class imbalance and enhancing the robustness of fault diagnosis. In the proposed framework, the discriminator plays a dual role: it guides the generator during adversarial training and serves as an independent fault classifier. The results of different bearing faults are validated using the CWRU bearing dataset. The obtained results demonstrate the robustness and effectiveness of the present approach.</p>
-  <p class="keywords"><b>Keywords:</b> Fault Diagnosis, Rotating Machinery, Generative Adversarial Networks, ACWGAN-GP, Temporal Convolutional Networks, Synthetic Data, Class Imbalance, CWRU Bearing Dataset</p>
-</section>
-
-<section id="highlights">
-  <h2>Key results</h2>
-  <div class="stats">
-    <div class="stat"><b>97.9%</b><small>test accuracy with 100 real + 400 synthetic samples per fault class</small></div>
-    <div class="stat"><b>95.6%</b><small>test accuracy with 100 real samples per fault class alone</small></div>
-    <div class="stat"><b>0.69–0.85</b><small>mean Pearson correlation of generated vs real spectra, per class</small></div>
-    <div class="stat"><b>10 classes</b><small>CWRU drive-end bearing conditions (normal + 9 faults)</small></div>
+<section class="hero-band">
+  <div class="wrap">
+    <div class="hero-kicker-row">
+      <span class="eyebrow">PHM 2025 · IET Conference Proceedings</span>
+      <span class="pill-badge">Published</span>
+    </div>
+    <h1>An Efficient Approach for Synthetic Data Generation and Fault Diagnosis for Rotating Machinery</h1>
+    
+    <div class="hero-meta">
+      <p class="authors"><a href="https://scholar.google.com/citations?user=JikCewwAAAAJ&hl=en">Ritabrata Chakraborty</a><sup>1</sup>, Tauheed Mian<sup>2,3</sup>, and Pradeep Kundu<sup>2,3,4</sup></p>
+      <p class="affil"><sup>1</sup>BITS Pilani · <sup>2</sup>LMSD, KU Leuven · <sup>3</sup>M-Group, Campus Bruges · <sup>4</sup>Leuven Institute for AI</p>
+      <p class="citeline">15th PHM Conference, KU Leuven, Belgium · June 2025 · <a href="https://doi.org/10.1049/icp.2025.2364">doi:10.1049/icp.2025.2364</a></p>
+    </div>
+    <div class="hero-actions"><a class="btn solid" href="https://ieeexplore.ieee.org/document/11090096">Paper</a><a class="btn" href="https://github.com/Ritabrata-Chakraborty/An-Efficient-Approach-for-Synthetic-Data-Generation-and-Fault-Diagnosis-for-Rotating-Machinery"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a><a class="btn" href="https://doi.org/10.1049/icp.2025.2364">DOI</a><a class="btn" href="#citation">Cite</a></div>
   </div>
-  <p class="note">All numbers on this page are reproduced by the released notebook (<code>Final.ipynb</code>) and checkpoints in the repository. The paper reports the full evaluation.</p>
 </section>
 
-<section id="method">
-  <h2>Method</h2>
-  <p>The framework is an auxiliary-classifier Wasserstein GAN with gradient penalty. A 1D-CNN generator maps a 100-dimensional noise vector, concatenated with a learned class-label embedding, through five transposed-convolution layers to a 1824-sample vibration sequence. The discriminator is a temporal convolutional network with nine residual blocks (64 channels, kernel size 5, dilations 1 to 256) and two output heads: a Wasserstein critic score that guides the generator, and a class head that makes the same network a fault classifier.</p>
-  <ul class="spec">
-    <li><b>Data:</b> CWRU drive-end accelerometer signals at 12&nbsp;kHz, split into overlapping sequences of 1824 samples.</li>
-    <li><b>Imbalanced GAN training set:</b> 4800 normal sequences and 480 per fault class (10%); 200 test and 200 validation sequences per class.</li>
-    <li><b>GAN training:</b> 50 epochs, batch size 32, learning rate 10<sup>−4</sup>, gradient-penalty weight 10, five critic updates per generator update.</li>
-    <li><b>Quality check:</b> PCC, cosine similarity, KL divergence, MMD and a two-sample t-test between the FFT magnitude spectra of real and generated sequences, averaged over 100 generated samples per class.</li>
-    <li><b>Fault diagnosis:</b> the TCN discriminator is trained as a classifier for 20 epochs on 100 real sequences per fault class (1000 normal), augmented with 0, 400 or 900 generated sequences per fault class.</li>
-  </ul>
-  <figure class="narrow">
-    <a href="assets/raw_signals.png"><img src="assets/raw_signals.png" alt="Ten panels of raw vibration time series, one for each CWRU bearing condition" width="1486" height="1989" loading="lazy"></a>
-    <figcaption><b>Figure 1:</b> Raw Drive-End Vibration Signals for the Ten CWRU Bearing Conditions (Normal and Ball, Inner Race and Outer Race Faults of 7, 14 and 21 mils)</figcaption>
-  </figure>
-</section>
+<main>
 
-<section id="results">
-  <h2>Results</h2>
-
-  <h3>Quality of Generated Signals</h3>
-  <p class="tcap"><b>Table 1:</b> Similarity Between Real and Generated FFT Magnitude Spectra, per Class (Mean of 100 Generated Samples)</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Class</th><th>Condition</th><th>Fault Size (mils)</th><th>PCC ↑</th><th>Cosine Similarity ↑</th><th>KL Divergence ↓</th><th>MMD ↓</th><th>t-Test p-Value</th></tr></thead>
-      <tbody>
-        <tr><td>N</td><td>Normal</td><td class="num">—</td><td class="num">0.853</td><td class="num">0.874</td><td class="num">0.306</td><td class="num">0.014</td><td class="num">0.646</td></tr>
-        <tr><td>7BA</td><td>Ball Fault</td><td class="num">7</td><td class="num">0.795</td><td class="num">0.806</td><td class="num">0.442</td><td class="num">0.097</td><td class="num">0.127</td></tr>
-        <tr><td>7IR</td><td>Inner Race Fault</td><td class="num">7</td><td class="num">0.690</td><td class="num">0.744</td><td class="num">0.452</td><td class="num">0.085</td><td class="num">0.089</td></tr>
-        <tr><td>7OR1</td><td>Outer Race Fault</td><td class="num">7</td><td class="num">0.772</td><td class="num">0.795</td><td class="num">0.390</td><td class="num">0.089</td><td class="num">0.253</td></tr>
-        <tr><td>14BA</td><td>Ball Fault</td><td class="num">14</td><td class="num">0.725</td><td class="num">0.759</td><td class="num">0.488</td><td class="num">0.070</td><td class="num">0.248</td></tr>
-        <tr><td>14IR</td><td>Inner Race Fault</td><td class="num">14</td><td class="num">0.764</td><td class="num">0.789</td><td class="num">0.406</td><td class="num">0.065</td><td class="num">0.194</td></tr>
-        <tr><td>14OR1</td><td>Outer Race Fault</td><td class="num">14</td><td class="num">0.739</td><td class="num">0.766</td><td class="num">0.434</td><td class="num">0.098</td><td class="num">0.051</td></tr>
-        <tr><td>21BA</td><td>Ball Fault</td><td class="num">21</td><td class="num">0.763</td><td class="num">0.783</td><td class="num">0.402</td><td class="num">0.073</td><td class="num">0.143</td></tr>
-        <tr><td>21IR</td><td>Inner Race Fault</td><td class="num">21</td><td class="num">0.773</td><td class="num">0.793</td><td class="num">0.415</td><td class="num">0.098</td><td class="num">0.167</td></tr>
-        <tr><td>21OR1</td><td>Outer Race Fault</td><td class="num">21</td><td class="num">0.702</td><td class="num">0.729</td><td class="num">0.620</td><td class="num">0.081</td><td class="num">0.270</td></tr>
-        <tr class="mean"><td colspan="3">Mean (10 Classes)</td><td class="num">0.758</td><td class="num">0.784</td><td class="num">0.436</td><td class="num">0.077</td><td class="num">0.219</td></tr>
-      </tbody>
-    </table>
+<section id="overview" class="page-section">
+  <div class="wrap">
+    <div class="section-heading">
+      <span class="eyebrow">Brief</span>
+      <h2>Overview</h2>
+    </div>
+    <p class="lead prose">Fault diagnosis in rotating machinery is often constrained by scarce fault samples and severe class imbalance. This paper introduces an ACWGAN-GP framework pairing a 1D-CNN generator with a Temporal Convolutional Network (TCN) discriminator that doubles as a fault classifier. Validated on the 10-class CWRU bearing dataset, synthetic augmentation raises test accuracy from 95.6% to 97.9%.</p>
+    <div class="highlights cols-3">
+      <div class="highlight-card"><b>97.9%</b><small>Test Accuracy (100 Real + 400 Synthetic per Fault Class)</small></div>
+      <div class="highlight-card"><b>0.69–0.85</b><small>Mean Pearson Correlation Between Real and Generated Spectra</small></div>
+      <div class="highlight-card"><b>10 Classes</b><small>CWRU Drive-End Bearing Conditions (Normal + 9 Faults)</small></div>
+    </div>
+    <p class="keywords"><b>Keywords:</b> Fault Diagnosis, Rotating Machinery, ACWGAN-GP, Temporal Convolutional Networks, Synthetic Data, CWRU Bearing Dataset</p>
   </div>
-  <p class="tnote">↑ higher is better; ↓ lower is better. A t-test p-value above 0.05 indicates no significant difference between real and generated spectra.</p>
-
-  <figure class="narrow">
-    <a href="assets/fft_real_vs_generated.png"><img src="assets/fft_real_vs_generated.png" alt="Ten panels comparing real and generated FFT magnitude spectra for each bearing condition" width="1189" height="1589" loading="lazy"></a>
-    <figcaption><b>Figure 2:</b> FFT Magnitude Spectra of Real (Black, Solid) and Generated (Red, Dashed) Signals for Each Bearing Condition, 0–1500&nbsp;Hz</figcaption>
-  </figure>
-
-  <h3>Fault Diagnosis</h3>
-  <p class="tcap"><b>Table 2:</b> Test Performance of the TCN Classifier Trained with and without Generated Samples (200 Test Sequences per Class)</p>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Samples per Fault Class</th><th>Real</th><th>Generated</th><th>Accuracy (%)</th><th>Precision</th><th>Recall</th><th>F1-Score</th></tr></thead>
-      <tbody>
-        <tr><td class="num">100</td><td class="num">100</td><td class="num">0</td><td class="num">95.60</td><td class="num">0.96</td><td class="num">0.96</td><td class="num">0.96</td></tr>
-        <tr class="best"><td class="num">500</td><td class="num">100</td><td class="num">400</td><td class="num">97.90</td><td class="num">0.98</td><td class="num">0.98</td><td class="num">0.98</td></tr>
-        <tr><td class="num">1000</td><td class="num">100</td><td class="num">900</td><td class="num">96.15</td><td class="num">0.96</td><td class="num">0.96</td><td class="num">0.96</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="tnote">Precision, recall and F1-score are weighted averages over the ten classes. The normal class has 1000 real training sequences in every setting.</p>
-
-  <figure>
-    <a href="assets/confusion_matrices.png"><img src="assets/confusion_matrices.png" alt="Three confusion matrices for classifiers trained on 100, 500 and 1000 samples per fault class" width="1443" height="488" loading="lazy"></a>
-    <figcaption><b>Figure 3:</b> Confusion Matrices on the Test Set. (Left to Right) 100 Real; 100 Real + 400 Generated; 100 Real + 900 Generated Samples per Fault Class</figcaption>
-  </figure>
 </section>
 
-<section id="code">
-  <h2>Code</h2>
-  <p>The repository contains the full pipeline in a single notebook, the trained generator, discriminator and classifier checkpoints, the generated signals and the CWRU data used.</p>
-<pre>git clone https://github.com/Ritabrata-Chakraborty/An-Efficient-Approach-for-Synthetic-Data-Generation-and-Fault-Diagnosis-for-Rotating-Machinery.git
-cd An-Efficient-Approach-for-Synthetic-Data-Generation-and-Fault-Diagnosis-for-Rotating-Machinery
-jupyter notebook Final.ipynb</pre>
+<section id="method" class="page-section">
+  <div class="wrap">
+    <div class="section-heading">
+      <span class="eyebrow">Architecture</span>
+      <h2>Method</h2>
+    </div>
+    <ul class="brief-list prose">
+      <li><b>Generator:</b> Maps a 100-D noise vector plus class embedding through five transposed 1D convolutions to an 1824-sample vibration sequence.</li>
+      <li><b>Dual-Role Discriminator:</b> A 9-block dilated TCN (64 channels, dilations 1–256) with both a Wasserstein critic head and a 10-class fault classification head.</li>
+      <li><b>Evaluation:</b> Spectral fidelity is measured with PCC, cosine similarity, KL divergence, MMD, and two-sample t-tests over FFT magnitude spectra (100 generated samples per class).</li>
+    </ul>
+  </div>
 </section>
 
-<section id="citation">
-  <div class="head-row">
-    <h2>Citation</h2>
-    <button class="copy" type="button" onclick="navigator.clipboard.writeText(document.getElementById('bib').innerText).then(()=>{this.textContent='Copied';setTimeout(()=>this.textContent='Copy BibTeX',1500)})">Copy BibTeX</button>
+<section id="results" class="page-section">
+  <div class="wrap">
+    <div class="section-heading">
+      <span class="eyebrow">Evaluation</span>
+      <h2>Key Results</h2>
+    </div>
+    <p class="tcap"><b>Table 1:</b> Test Performance of the TCN Classifier with Synthetic Augmentation (200 Test Sequences per Class)</p>
+    <div class="table-wrap narrow">
+      <table>
+        <thead><tr><th>Samples per Fault Class</th><th>Real</th><th>Generated</th><th>Accuracy (%)</th><th>F1-Score</th></tr></thead>
+        <tbody>
+          <tr><td>100</td><td>100</td><td>0</td><td>95.60</td><td>0.96</td></tr>
+          <tr class="best"><td>500</td><td>100</td><td>400</td><td>97.90</td><td>0.98</td></tr>
+          <tr><td>1000</td><td>100</td><td>900</td><td>96.15</td><td>0.96</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tnote">Weighted F1-score across 10 classes. The normal class uses 1000 real training sequences in every setting.</p>
+    <figure>
+  <button class="fig-frame" type="button" data-lightbox="assets/confusion_matrices.png" data-alt="Three confusion matrices for classifiers trained on 100, 500, and 1000 samples per fault class" data-cap="Figure 1: Test Confusion Matrices for 100, 500, and 1000 Samples per Fault Class" aria-label="Enlarge Figure: Figure 1: Test Confusion Matrices for 100, 500, and 1000 Samples per Fault Class">
+    <img src="assets/confusion_matrices.png" alt="Three confusion matrices for classifiers trained on 100, 500, and 1000 samples per fault class" width="1443" height="488" loading="lazy">
+  </button>
+  <figcaption><b>Figure 1:</b> Test Confusion Matrices for 100 Real, 100 Real + 400 Generated, and 100 Real + 900 Generated Samples per Fault Class</figcaption>
+</figure>
+    <div class="fig-grid-2">
+      <figure>
+  <button class="fig-frame" type="button" data-lightbox="assets/fft_real_vs_generated.png" data-alt="Comparison of real and generated FFT magnitude spectra for all ten bearing conditions" data-cap="Figure 2: Real vs. Generated FFT Magnitude Spectra (0–1500 Hz)" aria-label="Enlarge Figure: Figure 2: Real vs. Generated FFT Magnitude Spectra (0–1500 Hz)">
+    <img src="assets/fft_real_vs_generated.png" alt="Comparison of real and generated FFT magnitude spectra for all ten bearing conditions" width="1189" height="1589" loading="lazy">
+  </button>
+  <figcaption><b>Figure 2:</b> Real (Black) vs. Generated (Red) FFT Magnitude Spectra (0–1500&nbsp;Hz)</figcaption>
+</figure>
+      <figure>
+  <button class="fig-frame" type="button" data-lightbox="assets/raw_signals.png" data-alt="Ten panels of raw vibration time series for the CWRU bearing conditions" data-cap="Figure 3: Raw Drive-End Vibration Signals for the Ten CWRU Bearing Conditions" aria-label="Enlarge Figure: Figure 3: Raw Drive-End Vibration Signals for the Ten CWRU Bearing Conditions">
+    <img src="assets/raw_signals.png" alt="Ten panels of raw vibration time series for the CWRU bearing conditions" width="1486" height="1989" loading="lazy">
+  </button>
+  <figcaption><b>Figure 3:</b> Raw Drive-End Vibration Signals for the Ten CWRU Bearing Conditions</figcaption>
+</figure>
+    </div>
   </div>
-<pre id="bib">@inproceedings{chakraborty2025efficient,
+</section>
+
+<section id="citation" class="page-section">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <span class="eyebrow">Reference</span>
+        <h2>Citation</h2>
+      </div>
+      <button class="copy" type="button" onclick="navigator.clipboard.writeText(document.getElementById('bib').innerText).then(()=>{this.textContent='Copied';setTimeout(()=>this.textContent='Copy BibTeX',1500)})">Copy BibTeX</button>
+    </div>
+    <pre id="bib">@inproceedings{chakraborty2025efficient,
   title     = {An Efficient Approach for Synthetic Data Generation and
                Fault Diagnosis for Rotating Machinery},
   author    = {Chakraborty, Ritabrata and Mian, Tauheed and Kundu, Pradeep},
@@ -317,16 +948,57 @@ jupyter notebook Final.ipynb</pre>
   year      = {2025},
   doi       = {10.1049/icp.2025.2364}
 }</pre>
+  </div>
 </section>
 
 </main>
 
-<footer>
-  <div class="wrap">
-    Published version: <a href="https://doi.org/10.1049/icp.2025.2364">IET Conference Proceedings</a>
-    &middot; <a href="https://ritabrata-chakraborty.github.io/Portfolio/">Ritabrata Chakraborty</a>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>Published in <a href="https://doi.org/10.1049/icp.2025.2364">IET Conference Proceedings</a> · 2025(10): 241–247</span>
+    <span><a href="https://ritabrata-chakraborty.github.io/Portfolio/">Back to Portfolio</a></span>
   </div>
 </footer>
+
+<dialog class="image-dialog" id="lightbox" aria-label="Enlarged Figure">
+  <button class="close-dialog" type="button" onclick="this.closest('dialog').close()">Close</button>
+  <img id="lightbox-img" alt="">
+  <p id="lightbox-cap"></p>
+</dialog>
+<script>
+(function(){
+  var btn=document.getElementById('theme-toggle');
+  function syncLabel(){
+    var dark=document.documentElement.dataset.theme==='dark';
+    if(btn){
+      btn.textContent=dark?'Light':'Dark';
+      btn.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');
+    }
+  }
+  syncLabel();
+  if(btn){
+    btn.addEventListener('click',function(){
+      var next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+      document.documentElement.dataset.theme=next;
+      try{localStorage.setItem('theme',next);}catch(e){}
+      syncLabel();
+    });
+  }
+  var dlg=document.getElementById('lightbox'),img=document.getElementById('lightbox-img'),cap=document.getElementById('lightbox-cap');
+  if(dlg){
+    dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+    document.querySelectorAll('[data-lightbox]').forEach(function(el){
+      el.addEventListener('click',function(){
+        img.src=el.getAttribute('data-lightbox');
+        img.alt=el.getAttribute('data-alt')||'';
+        cap.textContent=el.getAttribute('data-cap')||'';
+        dlg.showModal();
+      });
+    });
+  }
+})();
+</script>
+
 
 </body>
 </html>
