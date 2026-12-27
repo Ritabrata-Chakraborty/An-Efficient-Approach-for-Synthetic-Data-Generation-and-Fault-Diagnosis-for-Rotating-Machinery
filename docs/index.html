@@ -345,8 +345,8 @@ h3 {
   margin: 24px 0 10px;
 }
 .page-section p + p { margin-top: 0.85em; }
-.prose { color: var(--ink); text-wrap: pretty; }
-.lead { font-size: 1.01rem; line-height: 1.7; color: var(--ink); text-wrap: pretty; }
+.prose { color: var(--ink); text-align: justify; hyphens: auto; text-wrap: pretty; }
+.lead { font-size: 1.01rem; line-height: 1.7; color: var(--ink); text-align: justify; hyphens: auto; text-wrap: pretty; }
 .section-sub {
   font: 400 0.9rem/1.6 var(--sans);
   color: var(--muted);
@@ -448,6 +448,8 @@ ul.brief-list, ol.steps, ul.spec, ol.findings {
 ul.brief-list li, ol.steps li, ul.spec li, ol.findings li {
   margin-bottom: 7px;
   padding-left: 3px;
+  text-align: justify;
+  hyphens: auto;
 }
 ol.steps li::marker, ol.findings li::marker { color: var(--accent); font-weight: 600; }
 
@@ -520,6 +522,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
   border: 1px solid var(--line);
   border-radius: 4px;
   background: var(--bg);
+  margin-inline: auto;
 }
 .table-wrap.narrow { max-width: 680px; margin-inline: auto; }
 table {
@@ -532,16 +535,13 @@ table {
 th, td {
   padding: 6px 7px;
   border-bottom: 1px solid var(--line);
-  text-align: right;
+  text-align: center;
   white-space: normal;
   word-break: normal;
   overflow-wrap: break-word;
   vertical-align: middle;
 }
-th:first-child, td:first-child, td.stage, table.text th, table.text td {
-  text-align: left;
-}
-table.text th, table.text td { white-space: normal; }
+table.text th, table.text td { text-align: left; white-space: normal; }
 thead th {
   background: var(--surface);
   font-weight: 600;
