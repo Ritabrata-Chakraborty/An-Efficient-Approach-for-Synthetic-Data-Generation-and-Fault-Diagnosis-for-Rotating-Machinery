@@ -830,7 +830,7 @@ dialog.image-dialog p { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted)
 <header class="site-header">
   <div class="header-inner">
     <a class="wordmark" href="https://ritabrata-chakraborty.github.io/Portfolio/">Ritabrata Chakraborty<span>Paper Brief · PHM 2025</span></a>
-    <nav class="header-nav" aria-label="Page Navigation"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a></nav>
+    <nav class="header-nav" aria-label="Page Navigation"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#resources">Resources</a><a href="#citation">Citation</a></nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">Dark</button>
   </div>
 </header>
@@ -925,6 +925,16 @@ dialog.image-dialog p { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted)
   </div>
 </section>
 
+<section id="resources" class="page-section">
+  <div class="wrap">
+    <div class="section-heading">
+      <span class="eyebrow">Materials</span>
+      <h2>Resources</h2>
+    </div>
+    <ul class="brief-list prose" style="margin-top:0"><li><a href="https://ieeexplore.ieee.org/document/11090096">Paper (IEEE Xplore)</a> — published in IET Conference Proceedings, PHM 2025.</li><li><a href="https://doi.org/10.1049/icp.2025.2364">DOI (10.1049/icp.2025.2364)</a> — permanent publication record.</li><li><a href="https://github.com/Ritabrata-Chakraborty/An-Efficient-Approach-for-Synthetic-Data-Generation-and-Fault-Diagnosis-for-Rotating-Machinery">Code &amp; Checkpoints (GitHub)</a> — full notebook (<code>Final.ipynb</code>), checkpoints, and generated signals.</li></ul>
+  </div>
+</section>
+
 <section id="citation" class="page-section">
   <div class="wrap">
     <div class="head-row">
@@ -932,7 +942,7 @@ dialog.image-dialog p { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted)
         <span class="eyebrow">Reference</span>
         <h2>Citation</h2>
       </div>
-      <button class="copy" type="button" onclick="navigator.clipboard.writeText(document.getElementById('bib').innerText).then(()=>{this.textContent='Copied';setTimeout(()=>this.textContent='Copy BibTeX',1500)})">Copy BibTeX</button>
+      <button class="copy" type="button" onclick="var pre=this.closest('section').querySelector('pre');navigator.clipboard.writeText(pre.innerText).then(function(){var b=this;b.textContent='Copied';setTimeout(function(){b.textContent='Copy BibTeX'},1500)}.bind(this))">Copy BibTeX</button>
     </div>
     <pre id="bib">@inproceedings{chakraborty2025efficient,
   title     = {An Efficient Approach for Synthetic Data Generation and
@@ -951,6 +961,15 @@ dialog.image-dialog p { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted)
   </div>
 </section>
 
+<section id="license" class="page-section">
+  <div class="wrap">
+    <div class="section-heading">
+      <span class="eyebrow">Terms</span>
+      <h2>License &amp; Notes</h2>
+    </div>
+    <p class="note" style="margin-top:0"><b>Publication &amp; Code.</b> The published paper is governed by IET Conference Proceedings copyright. Repository code and checkpoints are provided for academic and research reproducibility using the public CWRU bearing dataset.</p>
+  </div>
+</section>
 </main>
 
 <footer class="site-footer">
