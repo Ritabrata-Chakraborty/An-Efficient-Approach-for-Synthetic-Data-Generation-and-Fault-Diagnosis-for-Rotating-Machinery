@@ -298,10 +298,17 @@ sub, sup { line-height: 0; }
 .page-section:nth-of-type(even) {
   background: var(--surface);
 }
+/* Unwrapped children injected by pageUnlock align pixel-for-pixel with .wrap inner box (936px) */
 .page-section:not(.locked) > *:not(.wrap) {
-  max-width: 1000px;
+  width: min(936px, calc(100% - 64px));
   margin-inline: auto;
-  padding-inline: 32px;
+  padding-inline: 0;
+}
+.page-section:not(.locked) > figure.narrow {
+  width: min(720px, calc(100% - 64px));
+}
+.page-section:not(.locked) > p.note {
+  padding: 12px 16px;
 }
 .page-section:not(.locked) > h2:first-child {
   font: 500 1.5rem/1.2 var(--serif);
@@ -354,6 +361,8 @@ h3 {
   border-radius: 4px;
   padding: 11px 16px;
   margin-top: 18px;
+  text-align: justify;
+  hyphens: auto;
 }
 .page-section:nth-of-type(even) .note { background: var(--bg); }
 .note b { color: var(--ink); }
@@ -443,9 +452,19 @@ ul.brief-list li, ol.steps li, ul.spec li, ol.findings li {
 ol.steps li::marker, ol.findings li::marker { color: var(--accent); font-weight: 600; }
 
 /* Full-width aligned figures with Portfolio thin frame + click-to-enlarge */
-figure { margin: 24px 0 0; }
+figure { margin: 24px auto 0; text-align: center; }
 figure + figure { margin-top: 26px; }
 figure.narrow { max-width: 720px; margin: 24px auto 0; }
+figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
 .fig-frame {
   display: block;
   width: 100%;
@@ -458,7 +477,7 @@ figure.narrow { max-width: 720px; margin: 24px auto 0; }
 }
 button.fig-frame { cursor: zoom-in; }
 .fig-frame:hover { border-color: var(--accent); }
-.fig-frame img { width: 100%; height: auto; display: block; border-radius: 2px; border: 0; }
+.fig-frame img { width: 100%; height: auto; display: block; border-radius: 2px; border: 0; margin-inline: auto; }
 figcaption {
   font: 400 0.8rem/1.5 var(--sans);
   color: var(--muted);
@@ -488,7 +507,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
   margin-top: 7px;
 }
 
-/* Tables */
+/* Tables — auto-fit without horizontal sliders on desktop */
 .tcap {
   font: 400 0.8125rem/1.5 var(--sans);
   color: var(--muted);
@@ -497,7 +516,7 @@ figcaption b { color: var(--ink); font-weight: 600; }
 }
 .tcap b { color: var(--ink); font-weight: 600; }
 .table-wrap, .table-scroll {
-  overflow-x: auto;
+  overflow-x: visible;
   border: 1px solid var(--line);
   border-radius: 4px;
   background: var(--bg);
@@ -506,14 +525,18 @@ figcaption b { color: var(--ink); font-weight: 600; }
 table {
   width: 100%;
   border-collapse: collapse;
-  font: 400 0.84rem/1.45 var(--sans);
+  table-layout: auto;
+  font: 400 clamp(0.69rem, 0.72vw + 0.14rem, 0.8rem)/1.35 var(--sans);
   font-variant-numeric: tabular-nums;
 }
 th, td {
-  padding: 9px 12px;
+  padding: 6px 7px;
   border-bottom: 1px solid var(--line);
   text-align: right;
-  white-space: nowrap;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  vertical-align: middle;
 }
 th:first-child, td:first-child, td.stage, table.text th, table.text td {
   text-align: left;
@@ -523,7 +546,8 @@ thead th {
   background: var(--surface);
   font-weight: 600;
   color: var(--ink);
-  font-size: 0.78rem;
+  font-size: clamp(0.66rem, 0.68vw + 0.12rem, 0.75rem);
+  line-height: 1.25;
 }
 .page-section:nth-of-type(even) thead th { background: var(--soft); }
 tbody tr:last-child td { border-bottom: 0; }
@@ -608,10 +632,11 @@ pre {
 .resources ul {
   margin: 0;
   padding-left: 1.2em;
-  font: 500 0.94rem/1.9 var(--sans);
+  font: 400 0.9rem/1.65 var(--sans);
+  color: var(--muted);
 }
-.resources li { margin-bottom: 2px; }
-.resources li a { color: var(--accent); }
+.resources li { margin-bottom: 6px; }
+.resources li a { color: var(--accent); font-weight: 500; }
 
 /* License strip — bold license type only */
 .license-pill {
@@ -827,6 +852,9 @@ dialog.image-dialog p { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted)
   .header-nav { display: none; }
   .header-inner { justify-content: space-between; padding: 12px 20px; }
   .wrap { padding-inline: 20px; }
+  .page-section:not(.locked) > *:not(.wrap),
+  .page-section:not(.locked) > figure.narrow { width: calc(100% - 40px); }
+  .table-wrap, .table-scroll { overflow-x: auto; }
   .hero-band { padding-block: 34px 28px; }
   .page-section { padding-block: 30px; }
   .highlights.cols-3, .cards.cols-3, .fig-grid-2, .trio, .chart-grid { grid-template-columns: 1fr; }
@@ -949,7 +977,7 @@ dialog.image-dialog p { font: 400 0.8125rem/1.5 var(--sans); color: var(--muted)
     </div>
     <div class="resources">
       <a class="thumb" href="https://ieeexplore.ieee.org/document/11090096"><img src="assets/fft_real_vs_generated.png" alt="Preview of PHM 2025 rotating machinery paper figures" loading="lazy"></a>
-      <ul><li><a href="https://ieeexplore.ieee.org/document/11090096">Paper (IEEE Xplore)</a></li><li><a href="https://doi.org/10.1049/icp.2025.2364">DOI</a></li><li><a href="https://github.com/Ritabrata-Chakraborty/An-Efficient-Approach-for-Synthetic-Data-Generation-and-Fault-Diagnosis-for-Rotating-Machinery">Code (GitHub)</a></li><li><a href="https://engineering.case.edu/bearingdatacenter">Data (CWRU)</a></li></ul>
+      <ul><li><a href="https://ieeexplore.ieee.org/document/11090096">Paper (IEEE Xplore)</a> — published in IET Conference Proceedings, PHM 2025</li><li><a href="https://doi.org/10.1049/icp.2025.2364">DOI</a> — 10.1049/icp.2025.2364</li><li><a href="https://github.com/Ritabrata-Chakraborty/An-Efficient-Approach-for-Synthetic-Data-Generation-and-Fault-Diagnosis-for-Rotating-Machinery">Code (GitHub)</a> — notebook (Final.ipynb) and trained checkpoints</li><li><a href="https://engineering.case.edu/bearingdatacenter">Data (CWRU)</a> — drive-end accelerometer bearing dataset</li></ul>
     </div>
   </div>
 </section>
